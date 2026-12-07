@@ -1,0 +1,613 @@
+/* =============================================================================
+   Student Record Management — styles.css  (Dark Blue Theme)
+   Structure:
+     1. Google Fonts import
+     2. Design tokens (CSS custom properties)
+     3. CSS reset
+     4. Base typography
+     5. Layout: sidebar + view containers
+     6. Media queries (responsive breakpoints)
+     7. Accessibility & focus styles
+   ============================================================================= */
+
+
+/* ---------------------------------------------------------------------------
+   1. Google Fonts
+   --------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+
+/* ---------------------------------------------------------------------------
+   2. Design Tokens
+   --------------------------------------------------------------------------- */
+:root {
+  /* ── Dark-blue palette ── */
+  --color-canvas:         #0B1120;   /* deepest background                */
+  --color-surface:        #111C33;   /* cards, sidebar                    */
+  --color-surface-raised: #162040;   /* elevated cards, hover states      */
+  --color-surface-high:   #1E2D4A;   /* input backgrounds, subtle lift    */
+  --color-border:         #1E293B;   /* all borders                       */
+  --color-border-subtle:  #243352;   /* slightly lighter border           */
+
+  /* ── Text ── */
+  --color-text:           #E8EEF7;   /* primary off-white                 */
+  --color-text-muted:     #7A90B5;   /* secondary / meta text             */
+  --color-text-faint:     #445577;   /* placeholder, disabled             */
+  --color-text-on-dark:   #E8EEF7;
+
+  /* ── Accent: gold / amber ── */
+  --color-gold:           #D4A847;
+  --color-gold-light:     #F0C96A;
+  --color-gold-dark:      #A07828;
+  --color-gold-glow:      rgba(212,168,71,0.15);
+
+  /* ── Action: electric blue ── */
+  --color-primary:        #3B7EF8;
+  --color-primary-dark:   #2563EB;
+  --color-primary-light:  rgba(59,126,248,0.12);
+  --color-primary-glow:   rgba(59,126,248,0.20);
+
+  /* ── Semantic ── */
+  --color-error:          #F05252;
+  --color-success:        #22C55E;
+  --color-warning:        #F59E0B;
+  --color-warning-bg:     rgba(245,158,11,0.12);
+  --color-error-bg:       rgba(240,82,82,0.10);
+  --color-success-bg:     rgba(34,197,94,0.10);
+
+  /* ── Sidebar ── */
+  --color-sidebar-bg:     #0D1829;
+  --color-sidebar-border: #172035;
+
+  /* ── Spacing (4-pt scale) ── */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+
+  /* ── Radii ── */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  /* ── Font sizes ── */
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+
+  /* ── Fonts ── */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* ── Sidebar dims ── */
+  --sidebar-width: 230px;
+}
+
+
+/* ---------------------------------------------------------------------------
+   3. CSS Reset
+   --------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-canvas);
+}
+
+img, svg, video { display: block; max-width: 100%; }
+ul, ol          { list-style: none; }
+a               { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+
+
+/* ---------------------------------------------------------------------------
+   4. Base Typography
+   --------------------------------------------------------------------------- */
+
+/* All h1-h3 use Playfair Display Italic — the "classy editorial" look */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+h1 { font-size: var(--text-3xl); }
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-xl);  }
+h4 {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+p { margin-bottom: var(--space-4); }
+p:last-child { margin-bottom: 0; }
+
+
+/* ---------------------------------------------------------------------------
+   5. Layout — sidebar + view containers
+   --------------------------------------------------------------------------- */
+body {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-areas: "sidebar app";
+}
+
+/* ── Sidebar ── */
+#sidebar {
+  grid-area: sidebar;
+  position: sticky;
+  top: 0;
+  width: var(--sidebar-width);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-sidebar-bg);
+  color: var(--color-text-on-dark);
+  padding: var(--space-6) 0 var(--space-4);
+  overflow-y: auto;
+  border-right: 1px solid var(--color-sidebar-border);
+  z-index: 100;
+}
+
+#sidebar.sidebar--hidden {
+  display: none;
+}
+
+/* Brand block — now shows "Hi, {username}!" via JS */
+.nav-brand {
+  padding: 0 var(--space-5) var(--space-6);
+}
+
+.nav-brand__greeting {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: var(--text-lg);
+  color: var(--color-gold);
+  line-height: 1.2;
+  display: block;
+}
+
+.nav-brand__sub {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-top: 2px;
+  display: block;
+  letter-spacing: 0.04em;
+}
+
+/* Legacy .nav-brand__text kept as fallback (hidden when greeting is set) */
+.nav-brand__text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-gold);
+}
+
+/* Nav links */
+.nav-links { flex: 1; }
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+  border-left: 3px solid transparent;
+}
+
+.nav-link:hover {
+  color: var(--color-text);
+  background-color: rgba(255,255,255,0.04);
+}
+
+.nav-link.active {
+  color: var(--color-gold-light);
+  background-color: rgba(212,168,71,0.08);
+  border-left-color: var(--color-gold);
+  font-weight: 600;
+}
+
+.nav-link__icon { font-size: 1.1rem; flex-shrink: 0; }
+
+.nav-footer {
+  padding: var(--space-4) var(--space-5) 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ── Main content area ── */
+#app {
+  grid-area: app;
+  min-height: 100dvh;
+  padding: var(--space-8);
+  overflow-y: auto;
+  background-color: var(--color-canvas);
+}
+
+/* View containers */
+.view          { display: block; }
+.view--hidden  { display: none !important; }
+.hidden        { display: none !important; }
+
+/* Toast container */
+#toast-container {
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  z-index: 999;
+}
+
+/* ── Button base ── */
+.btn,
+button:not([class]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.5;
+  transition: background-color 0.15s, opacity 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+}
+
+.btn:disabled, button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Primary */
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+  box-shadow: 0 0 0 3px var(--color-primary-glow);
+}
+
+/* Secondary */
+.btn-secondary {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  border-color: var(--color-border-subtle);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--color-surface-high);
+  border-color: var(--color-text-muted);
+}
+
+/* Danger */
+.btn-danger {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  border-color: rgba(240,82,82,0.3);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--color-error);
+  color: #fff;
+}
+
+/* Logout (sidebar) */
+.btn--logout {
+  width: 100%;
+  background: transparent;
+  color: var(--color-text-muted);
+  border-color: rgba(255,255,255,0.1);
+  font-weight: 500;
+}
+.btn--logout:hover {
+  color: var(--color-text);
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.2);
+}
+
+/* ── Form controls ── */
+input, select, textarea {
+  display: block;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-surface-high);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--color-text-faint);
+}
+
+input:hover, select:hover, textarea:hover {
+  border-color: var(--color-text-muted);
+}
+
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-glow);
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+textarea { resize: vertical; min-height: 6rem; }
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%237A90B5' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-3) center;
+  padding-right: var(--space-8);
+}
+
+/* Field wrapper */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+.field__label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.03em;
+}
+.field__label--required::after {
+  content: " *";
+  color: var(--color-error);
+}
+.field__error {
+  font-size: var(--text-xs);
+  color: var(--color-error);
+}
+.field__hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+  margin-top: 2px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 9999;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+  transition: transform 0.15s;
+}
+.skip-link:focus-visible { transform: translateY(0); }
+
+/* Card base — used everywhere */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+
+/* ---------------------------------------------------------------------------
+   6. Media queries
+   --------------------------------------------------------------------------- */
+
+/* ── Mobile (<768px): bottom tab bar ── */
+@media (max-width: 767px) {
+  body {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "app"
+      "sidebar";
+  }
+
+  #sidebar {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 60px;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0;
+    border-top: 1px solid var(--color-sidebar-border);
+    border-right: none;
+    z-index: 100;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background-color: var(--color-sidebar-bg);
+  }
+
+  .nav-brand, .nav-footer { display: none; }
+
+  .nav-links {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    flex: 1;
+    height: 100%;
+  }
+
+  .nav-links li {
+    flex: 1;
+    display: flex;
+  }
+
+  .nav-link {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    font-size: var(--text-xs);
+    text-align: center;
+    width: 100%;
+    border-left: none;
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav-link.active {
+    border-left: none;
+    border-bottom-color: var(--color-gold);
+    background: rgba(212,168,71,0.06);
+    color: var(--color-gold-light);
+  }
+
+  .nav-link__label { display: none; }
+  .nav-link__icon  { font-size: 1.4rem; display: inline-block; }
+
+  #app {
+    padding-bottom: 70px;
+    padding-top: var(--space-4);
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  #toast-container {
+    bottom: calc(60px + var(--space-4));
+    right: var(--space-4);
+    left: var(--space-4);
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+
+  @media (max-width: 359px) {
+    html { font-size: 14px; }
+    #sidebar { height: 56px; }
+    #app { padding-bottom: 66px; }
+  }
+}
+
+/* ── Tablet (768–1279px): icon-only sidebar at 64px ── */
+@media (min-width: 768px) and (max-width: 1279px) {
+  :root { --sidebar-width: 64px; }
+
+  #sidebar {
+    width: 64px;
+    overflow: hidden;
+    align-items: center;
+    padding: var(--space-6) 0 var(--space-4);
+  }
+
+  .nav-brand { padding: 0 0 var(--space-6); text-align: center; }
+  .nav-brand__greeting, .nav-brand__sub, .nav-brand__text { display: none; }
+
+  .nav-link__label { display: none; }
+  .nav-link__icon  { font-size: 1.3rem; display: inline-block; }
+
+  .nav-link {
+    justify-content: center;
+    padding: var(--space-3) 0;
+    width: 64px;
+    border-left-width: 2px;
+  }
+
+  #app { padding: var(--space-6); }
+}
+
+/* ── Desktop (1280px+): full sidebar ── */
+@media (min-width: 1280px) {
+  :root { --sidebar-width: 230px; }
+  #sidebar { width: 230px; }
+  .nav-link__label { display: inline; }
+  .nav-link__icon  { display: inline-block; }
+  #app { padding: var(--space-8); }
+}
+
+
+/* ---------------------------------------------------------------------------
+   7. Accessibility & Focus Styles
+   --------------------------------------------------------------------------- */
+:focus { outline: none; }
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+#sidebar :focus-visible {
+  outline-color: var(--color-gold);
+}
+
+/* Streak pill flame animation — defined globally so the pill in the
+   header can reference it from any view */
+@keyframes flame-flicker {
+  0%   { text-shadow: 0 0 6px #f97316, 0 0 12px #fb923c; transform: scale(1)    rotate(-2deg); }
+  25%  { text-shadow: 0 0 10px #ef4444, 0 0 20px #f97316; transform: scale(1.08) rotate(2deg); }
+  50%  { text-shadow: 0 0 8px #f59e0b,  0 0 16px #f97316; transform: scale(1.04) rotate(-1deg); }
+  75%  { text-shadow: 0 0 12px #ef4444, 0 0 22px #fb923c; transform: scale(1.1)  rotate(3deg); }
+  100% { text-shadow: 0 0 6px #f97316,  0 0 12px #fb923c; transform: scale(1)    rotate(-2deg); }
+}
+
+@keyframes pill-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(249,115,22,0); }
+  50%       { box-shadow: 0 0 0 6px rgba(249,115,22,0.18); }
+}

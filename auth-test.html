@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>auth.js — Unit Tests</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: system-ui, sans-serif;
+      padding: 1.5rem;
+      max-width: 680px;
+      margin: 0 auto;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+    h1 { font-size: 1.25rem; margin-bottom: .25rem; }
+    p.hint { font-size: .875rem; color: #64748b; margin-top: 0; }
+    #output {
+      white-space: pre-wrap;
+      font-family: monospace;
+      font-size: .875rem;
+      border: 1px solid #e2e8f0;
+      border-radius: .5rem;
+      padding: 1rem;
+      background: #fff;
+      min-height: 4rem;
+    }
+    .pass    { color: #15803d; }
+    .fail    { color: #b91c1c; }
+    .summary { font-weight: bold; margin-top: 1rem; color: #1e293b; }
+    #summary-box {
+      margin-top: 1rem;
+      padding: .75rem 1rem;
+      border-radius: .5rem;
+      font-weight: bold;
+      display: none;
+    }
+    #summary-box.all-pass { background: #dcfce7; color: #15803d; }
+    #summary-box.has-fail { background: #fee2e2; color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <h1>auth.js — Unit Tests</h1>
+  <p class="hint">Open DevTools (F12) for the full console output. Results appear below.</p>
+  <div id="output" aria-live="polite"></div>
+  <div id="summary-box" role="status"></div>
+
+  <script type="module">
+    import { runTests } from './js/auth.test.js';
+
+    const out     = document.getElementById('output');
+    const sumBox  = document.getElementById('summary-box');
+
+    // Mirror console output into the on-page panel.
+    const origLog = console.log.bind(console);
+    const origErr = console.error.bind(console);
+
+    console.log = (...args) => {
+      origLog(...args);
+      const line = document.createElement('div');
+      const text = args.join(' ');
+      line.textContent = text;
+      if (text.startsWith('PASS'))    line.className = 'pass';
+      else if (text.startsWith('Results')) line.className = 'summary';
+      out.appendChild(line);
+    };
+
+    console.error = (...args) => {
+      origErr(...args);
+      const line = document.createElement('div');
+      line.className = 'fail';
+      line.textContent = args
+        .map(a => (a instanceof Error ? `${a.message}` : String(a)))
+        .join(' ');
+      out.appendChild(line);
+    };
+
+    const { passed, failed } = await runTests();
+
+    sumBox.style.display = 'block';
+    if (failed === 0) {
+      sumBox.className = 'all-pass';
+      sumBox.textContent = `✓ All ${passed} test${passed !== 1 ? 's' : ''} passed.`;
+    } else {
+      sumBox.className = 'has-fail';
+      sumBox.textContent =
+        `✗ ${failed} test${failed !== 1 ? 's' : ''} failed, ` +
+        `${passed} passed.`;
+    }
+  </script>
+</body>
+</html>

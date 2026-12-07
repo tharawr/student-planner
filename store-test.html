@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>store.js — Unit Tests</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 1.5rem; max-width: 640px; }
+    h1 { font-size: 1.25rem; }
+    #output { white-space: pre-wrap; font-family: monospace; font-size: .875rem; }
+    .pass { color: #15803d; }
+    .fail { color: #b91c1c; }
+    .summary { font-weight: bold; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>store.js — Unit Tests</h1>
+  <p>Open DevTools console for full output. Results also appear below.</p>
+  <div id="output"></div>
+
+  <script type="module">
+    import { runTests } from './js/store.test.js';
+
+    const out = document.getElementById('output');
+
+    // Redirect console.log / console.error so results appear on screen too.
+    const origLog = console.log.bind(console);
+    const origErr = console.error.bind(console);
+
+    console.log = (...args) => {
+      origLog(...args);
+      const line = document.createElement('div');
+      line.textContent = args.join(' ');
+      if (args[0]?.startsWith?.('PASS')) line.className = 'pass';
+      else if (args[0]?.startsWith?.('Results')) line.className = 'summary';
+      out.appendChild(line);
+    };
+
+    console.error = (...args) => {
+      origErr(...args);
+      const line = document.createElement('div');
+      line.className = 'fail';
+      line.textContent = args.map(a => (a instanceof Error ? a.message : String(a))).join(' ');
+      out.appendChild(line);
+    };
+
+    runTests();
+  </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Record Management</title>
+    <!-- Google Fonts: preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Skip-to-content link: visually hidden until focused (keyboard / screen reader) -->
+    <a href="#app" class="skip-link">Skip to main content</a>
+
+    <!-- Sidebar navigation (hidden on login view via CSS/router) -->
+    <nav id="sidebar" aria-label="Main navigation">
+      <div class="nav-brand">
+        <!-- Greeting is populated by app.js once a session exists -->
+        <span class="nav-brand__greeting" id="nav-greeting" aria-live="polite"></span>
+        <span class="nav-brand__sub" id="nav-greeting-sub"></span>
+      </div>
+      <ul class="nav-links" role="list">
+        <li>
+          <a href="#dashboard" class="nav-link" data-view="dashboard">
+            <span class="nav-link__icon" aria-hidden="true">📊</span>
+            <span class="nav-link__label">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="#schedule" class="nav-link" data-view="schedule">
+            <span class="nav-link__icon" aria-hidden="true">📅</span>
+            <span class="nav-link__label">Schedule</span>
+          </a>
+        </li>
+        <li>
+          <a href="#calendar" class="nav-link" data-view="calendar">
+            <span class="nav-link__icon" aria-hidden="true">🗓️</span>
+            <span class="nav-link__label">Calendar</span>
+          </a>
+        </li>
+        <li>
+          <a href="#progress" class="nav-link" data-view="progress">
+            <span class="nav-link__icon" aria-hidden="true">📈</span>
+            <span class="nav-link__label">Progress</span>
+          </a>
+        </li>
+        <li>
+          <a href="#subjects" class="nav-link" data-view="subjects">
+            <span class="nav-link__icon" aria-hidden="true">📚</span>
+            <span class="nav-link__label">Subjects</span>
+          </a>
+        </li>
+        <li>
+          <a href="#profile" class="nav-link" data-view="profile">
+            <span class="nav-link__icon" aria-hidden="true">👤</span>
+            <span class="nav-link__label">Profile</span>
+          </a>
+        </li>
+        <li>
+          <a href="#repository" class="nav-link" data-view="repository">
+            <span class="nav-link__icon" aria-hidden="true">🗂️</span>
+            <span class="nav-link__label">Repository</span>
+          </a>
+        </li>
+        <li>
+          <a href="#settings" class="nav-link" data-view="settings">
+            <span class="nav-link__icon" aria-hidden="true">⚙️</span>
+            <span class="nav-link__label">Settings</span>
+          </a>
+        </li>
+      </ul>
+      <div class="nav-footer">
+        <button id="btn-logout" class="btn btn--logout" type="button">
+          <span class="nav-link__icon" aria-hidden="true">🚪</span>
+          <span class="nav-link__label">Log out</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main content mount point -->
+    <main id="app">
+      <!-- Login view (shown by default; all others hidden) -->
+      <section id="view-login" class="view" aria-label="Login"></section>
+
+      <!-- Dashboard view -->
+      <section id="view-dashboard" class="view view--hidden" aria-label="Dashboard"></section>
+
+      <!-- Schedule view -->
+      <section id="view-schedule" class="view view--hidden" aria-label="Schedule"></section>
+
+      <!-- Calendar view -->
+      <section id="view-calendar" class="view view--hidden" aria-label="Calendar"></section>
+
+      <!-- Progress view -->
+      <section id="view-progress" class="view view--hidden" aria-label="Progress"></section>
+
+      <!-- Subjects view -->
+      <section id="view-subjects" class="view view--hidden" aria-label="Subjects"></section>
+
+      <!-- Profile view -->
+      <section id="view-profile" class="view view--hidden" aria-label="Profile"></section>
+
+      <!-- Certificate Repository view -->
+      <section id="view-repository" class="view view--hidden" aria-label="Certificate Repository"></section>
+
+      <!-- Settings view -->
+      <section id="view-settings" class="view view--hidden" aria-label="Settings"></section>
+    </main>
+
+    <!-- Toast notification container -->
+    <div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+    <!-- Entry point — imports all other modules as ES modules -->
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
